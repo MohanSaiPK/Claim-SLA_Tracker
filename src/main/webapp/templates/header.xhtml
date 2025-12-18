@@ -1,0 +1,86 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    
+
+        <h:panelGroup layout="block" styleClass="flex items-center gap-4 justify-end  p-7 bg-white border-b border-slate-200 shadow-xl">
+            
+
+            <!-- Notifications Button -->
+            <h:panelGroup layout="block" styleClass="relative inline-block">
+                <p:commandButton id="notifyBtn" icon="pi pi-bell" type="button"
+                    styleClass="!p-2 !text-slate-500 hover:!text-slate-700 hover:!bg-slate-100 !rounded-lg p-button-text">
+                </p:commandButton>
+
+                <!-- Badge -->
+                <h:panelGroup rendered="#{notificationBean.violationCount > 0}" layout="block"
+                    styleClass="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                    #{notificationBean.violationCount}
+                </h:panelGroup>
+            </h:panelGroup>
+            <p:overlayPanel for="notifyBtn" styleClass="w-80 shadow-xl rounded-xl border border-slate-200"
+                showEffect="fade" hideEffect="fade">
+
+                <div class="p-3 border-b border-slate-200 font-semibold text-slate-800 flex items-center gap-2">
+                    <i class="pi pi-exclamation-triangle text-red-500"></i>
+                    SLA Violations
+                </div>
+
+                <!-- If there are violations -->
+                <ui:repeat value="#{notificationBean.violations}" var="v">
+                    <div class="px-4 py-3 hover:bg-slate-50 border-b border-slate-100">
+                        <div class="text-sm font-medium text-slate-800">
+                            Claim #{v.claimId}
+                        </div>
+                        <div class="text-xs text-red-600">
+                            Breached by #{v.breachedHours} hrs
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            Agent: #{v.agentName}
+                        </div>
+                    </div>
+                </ui:repeat>
+
+                <!-- If no violations -->
+                <h:panelGroup rendered="#{notificationBean.violationCount == 0}">
+                    <div class="p-4 text-sm text-slate-500 text-center">
+                        🎉 No SLA violations
+                    </div>
+                </h:panelGroup>
+
+                <!-- Footer -->
+                <div class="p-3 border-t border-slate-200 text-center">
+                    <h:link outcome="/pages/violations.xhtml"
+                        styleClass="text-sm font-medium text-blue-600 hover:underline">
+                        View all violations
+                    </h:link>
+                </div>
+
+            </p:overlayPanel>
+            <p:poll interval="60" listener="#{notificationBean.loadViolations}" update="notifyBtn" />
+
+
+            <!-- Divider -->
+            <p:divider layout="vertical" styleClass="!h-8 !w-px !bg-slate-200 !mx-2" />
+
+            <!-- User Profile -->
+            <h:panelGroup layout="block" styleClass="flex items-center gap-3">
+                <h:panelGroup layout="block"
+                    styleClass="w-9 h-9 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center">
+                    <i class="pi pi-user text-white text-sm"></i>
+                </h:panelGroup>
+                <h:panelGroup layout="block" styleClass="hidden sm:block">
+                    <h:outputText value="Admin" styleClass="text-sm font-semibold text-slate-800 block" />
+                    <h:outputText value="Administrator" styleClass="text-xs text-slate-500 block" />
+                </h:panelGroup>
+            </h:panelGroup>
+
+            <h:form>
+                <p:commandButton value="Logout" action="#{loginBean.logout}"
+                    styleClass="!bg-slate-100 hover:!bg-red-50 !text-slate-600 hover:!text-red-600 !font-medium !px-4 !py-2 !rounded-lg !transition-all !duration-200 !text-sm"
+                    icon="pi pi-sign-out" />
+            </h:form>
+        </h:panelGroup>
+
+</ui:composition>

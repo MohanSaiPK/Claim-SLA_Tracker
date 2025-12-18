@@ -1,0 +1,15 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden p-6">
+        <h3 class="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+            <i class="pi pi-exclamation-triangle text-amber-600"></i>
+            Violations by Claim Type
+        </h3>
+        <p:chart type="pie" model="#{dashboardBean.violationsByRulePie}" style="height:320px" responsive="true"/>
+    </div>
+
+</ui:composition>

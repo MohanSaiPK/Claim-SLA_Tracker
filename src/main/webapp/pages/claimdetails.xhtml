@@ -1,0 +1,218 @@
+<ui:composition template="/templates/layout.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html" xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui" xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:define name="content">
+        <p:messages id="msgs" showDetail="true" autoUpdate="true" />
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{claimBean.selectedClaimId}" />
+        <f:event type="preRenderView"
+                 listener="#{claimBean.loadClaimDetailsOnce(claimBean.selectedClaimId)}"/>
+    </f:metadata>
+
+        <!-- Page Header -->
+    <div class="page-header mb-6">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <h:link outcome="claims.xhtml" styleClass="text-slate-400 hover:text-slate-600 transition-colors">
+                    <i class="pi pi-arrow-left" aria-hidden="true"></i>
+                </h:link>
+                <h2 class="page-title">
+                    <i class="pi pi-file" aria-hidden="true"></i>
+                    <h:outputText value="Claim #{claimBean.selectedClaimId}" />
+                </h2>
+            </div>
+            <p class="text-slate-500 text-sm">View and manage claim details</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Details Card -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Claim Information -->
+            <h:panelGroup id="claimInfo" layout="block">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-4">
+                    <h3 class="text-white font-semibold flex items-center gap-2">
+                        <i class="pi pi-info-circle" aria-hidden="true"></i>
+                        Claim Information
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Customer Name</p>
+                            <p class="text-lg font-semibold text-slate-800">#{claimBean.claim.customerName}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Claim Type</p>
+                            <span class="badge badge-info">#{claimBean.claim.claimType}</span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Claim Amount</p>
+                            <p class="text-2xl font-bold text-emerald-600">$#{claimBean.claim.claimAmount}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Current Status</p>
+                            <span class="badge #{claimBean.claim.claimStatus eq 'OPEN' ? 'badge-warning' : claimBean.claim.claimStatus eq 'CLOSED' ? 'badge-success' : 'badge-info'}">
+                                #{claimBean.claim.claimStatus}
+                            </span>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Assigned Agent</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-medium">
+                                    #{claimBean.claim.assignedAgentName != null ? claimBean.claim.assignedAgentName.substring(0, 1).toUpperCase() : '?'}
+                                </div>
+                                <span class="font-medium text-slate-800">#{claimBean.claim.assignedAgentName}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </h:panelGroup>
+            <!-- Timeline -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100">
+                    <h3 class="font-semibold text-slate-800 flex items-center gap-2">
+                        <i class="pi pi-history text-blue-500" aria-hidden="true"></i>
+                        Activity Timeline
+                    </h3>
+                </div>
+                <p:outputPanel id="timeline" styleClass="p-6">
+                    <ui:repeat value="#{claimBean.timeline}" var="t">
+                        <div class="flex gap-4 mb-4 last:mb-0">
+                            <div class="flex flex-col items-center">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="pi pi-refresh text-blue-600" aria-hidden="true"></i>
+                                </div>
+                                <div class="w-px bg-slate-200 flex-1 mt-2"></div>
+                            </div>
+                            <div class="flex-1 pb-4">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="badge badge-info text-xs">#{t.statusBefore}</span>
+                                    <i class="pi pi-arrow-right text-slate-400 text-xs" aria-hidden="true"></i>
+                                    <span class="badge badge-success text-xs">#{t.statusAfter}</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-1">#{t.updateDescription}</p>
+                                <p class="text-xs text-slate-400">
+                                    <i class="pi pi-user mr-1" aria-hidden="true"></i>#{t.updatedBy} • #{t.updatedAt}
+                                </p>
+                            </div>
+                        </div>
+                    </ui:repeat>
+                    <h:panelGroup rendered="#{empty claimBean.timeline}">
+                        <div class="text-center py-6 text-slate-400">
+                            <i class="pi pi-inbox text-2xl mb-2" aria-hidden="true"></i>
+                            <p>No activity recorded yet</p>
+                        </div>
+                    </h:panelGroup>
+                </p:outputPanel>
+                <div class="px-6 py-4 border-t border-slate-100 bg-slate-50">
+                    <h:link outcome="claimupdates.xhtml" styleClass="link-primary text-sm flex items-center gap-1">
+                        <f:param name="id" value="#{claimBean.claim.claimId}" />
+                        <i class="pi pi-external-link" aria-hidden="true"></i>
+                        View Full Timeline
+                    </h:link>
+                </div>
+            </div>
+        </div>
+        <!-- Sidebar -->
+        <div class="space-y-6">
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100">
+                    <h3 class="font-semibold text-slate-800 flex items-center gap-2">
+                        <i class="pi pi-bolt text-amber-500" aria-hidden="true"></i>
+                        Quick Actions
+                    </h3>
+                </div>
+                <h:form styleClass="p-6 space-y-3">
+                    <p:commandButton value="Mark as Review" 
+                                     action="#{claimBean.updateClaimStatus('REVIEW')}" 
+                                     update="timeline"
+                                     icon="pi pi-eye"
+                                     styleClass="w-full p-button-warning"/>
+                    <p:commandButton value="Approve Claim" 
+                                     action="#{claimBean.updateClaimStatus('APPROVED')}" 
+                                     update="timeline"
+                                     icon="pi pi-check"
+                                     styleClass="w-full p-button-success"/>
+                    <p:commandButton value="Reject Claim" 
+                                     action="#{claimBean.updateClaimStatus('REJECTED')}" 
+                                     update="timeline"
+                                     icon="pi pi-times"
+                                     styleClass="w-full p-button-danger"/>
+                </h:form>
+            </div>
+            <!-- Close Claim Button -->
+            <h:panelGroup rendered="#{claimBean.claim.claimStatus ne 'CLOSED'}">
+                <div class="bg-white rounded-2xl shadow-sm border border-red-200 overflow-hidden">
+                    <div class="p-6">
+                        <p:commandButton value="Close Claim" 
+                                         icon="pi pi-lock"
+                                         onclick="PF('closeClaimDialog').show()"
+                                         styleClass="w-full p-button-danger"
+                                         type="button"/>
+                    </div>
+                </div>
+            </h:panelGroup>
+
+            <!-- Close Claim Dialog -->
+            <p:dialog header="Close Claim" widgetVar="closeClaimDialog" modal="true" 
+                      showEffect="fade" hideEffect="fade" resizable="false" width="500" 
+                      closeOnEscape="true" aria-modal="true">
+                <h:form id="closeForm">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Closure Report</label>
+                            <h:inputTextarea value="#{claimBean.closeReport}" 
+                                             rows="4" 
+                                             styleClass="w-full border border-slate-200 rounded-lg p-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                             placeholder="Enter closure notes..."/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Compensation Amount</label>
+                            <p:inputNumber value="#{claimBean.compensationAmount}" 
+                                           styleClass="w-full"
+                                           placeholder="0.00"
+                                           minValue="0"
+                                           decimalPlaces="2"/>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-slate-200">
+                        <p:commandButton value="Cancel" 
+                                         type="button" 
+                                         icon="pi pi-times" 
+                                         onclick="PF('closeClaimDialog').hide()" 
+                                         styleClass="p-button-secondary"/>
+
+                        <p:commandButton value="Close Claim"
+                 action="#{claimBean.closeClaim}"
+                 process="@form"
+                 update=":claimInfo :timeline :msgs"
+                 oncomplete="if (!args.validationFailed) PF('closeClaimDialog').hide();"
+                 ajax="true"
+                 icon="pi pi-lock"
+                 styleClass="p-button-danger"/>
+
+                    </div>
+                </h:form>
+            </p:dialog>
+            <!-- Claim Closed Banner -->
+            <h:panelGroup rendered="#{claimBean.claim.claimStatus eq 'CLOSED'}">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="pi pi-check-circle text-emerald-600 text-xl" aria-hidden="true"></i>
+                    </div>
+                    <h4 class="font-semibold text-emerald-800 mb-1">Claim Closed</h4>
+                    <p class="text-sm text-emerald-600">This claim has been finalized.</p>
+                </div>
+            </h:panelGroup>
+        </div>
+    </div>
+
+    </ui:define>
+</ui:composition>

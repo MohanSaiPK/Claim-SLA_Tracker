@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets" xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>ClaimSLA System</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind (utilities only) -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+
+    <!-- PrimeFaces Icons -->
+    <h:outputStylesheet library="primefaces" name="primeicons/primeicons.css" />
+
+    <!-- Minimal, SAFE PrimeFaces overrides -->
+    <style>
+        /* Font normalization */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Email cell – single line, ellipsis */
+        .email-cell {
+            display: inline-block;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+            font-size: 0.875rem;
+            /* text-sm */
+            color: #64748b;
+            /* slate-500 */
+        }
+
+        .name-cell {
+            display: inline-block;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+        }
+
+        /* Do NOT change display types */
+        .ui-datatable th,
+        .ui-datatable td {
+            vertical-align: middle;
+            padding: 0.75rem 1rem;
+        }
+
+        .ui-datatable thead th {
+            font-weight: 600;
+            background: #f8fafc;
+            /* slate-50 */
+        }
+
+        .ui-datatable tbody tr:hover {
+            background-color: #eff6ff;
+            /* blue-50 */
+        }
+
+        .ui-paginator {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .ui-dialog {
+            border-radius: 1rem;
+        }
+
+        .ui-dialog-titlebar {
+            font-weight: 600;
+        }
+
+        .ui-inputfield {
+            border-radius: 0.5rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .ui-button {
+            border-radius: 0.5rem;
+        }
+
+        /* Scrollbar (optional, safe) */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5f5;
+            border-radius: 6px;
+        }
+
+        .main-content-area {
+            background-color: #EBF0F5 !important;
+            min-height: 100%;
+        }
+    </style>
+</h:head>
+
+<h:body class="flex bg-slate-50 h-screen overflow-hidden">
+
+    <p:growl id="growl" showDetail="true" life="4000" />
+
+    <!-- Sidebar -->
+    <ui:include src="/templates/sidebar.xhtml" />
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+        <!-- Header -->
+        <ui:include src="/templates/header.xhtml" />
+
+        <!-- Main Content -->
+        <main class="p-6 lg:p-8 flex-1 overflow-y-auto main-content-area" role="main">
+            <ui:insert name="content" />
+        </main>
+
+    </div>
+
+</h:body>
+
+</html>

@@ -1,0 +1,23 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                <i class="pi pi-chart-line text-red-600"></i>
+                SLA Violations Trend
+            </h3>
+            <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Last 7 Days</span>
+        </div>
+        <div style="min-height: 400px;">
+            <p:chart type="line" 
+                     model="#{dashboardBean.slaTrendLine}" 
+                     style="width:100%; height:400px;" 
+                     responsive="true"/>
+        </div>
+    </div>
+
+</ui:composition>

@@ -1,0 +1,85 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <h:panelGroup layout="block" styleClass="w-64 bg-white text-black h-screen sticky top-0 left-0 overflow-y-auto flex flex-col">
+        
+        <!-- Logo Section -->
+        <h:panelGroup layout="block" styleClass="p-6 border-b border-slate-700">
+            <h:panelGroup layout="block" styleClass="flex items-center gap-3">
+                <h:panelGroup layout="block" styleClass="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="pi pi-ticket text-white text-lg"></i>
+                </h:panelGroup>
+                <h:panelGroup>
+                    <h:outputText value="Claim- SLA" styleClass="text-xl font-bold tracking-tight block"/>
+                </h:panelGroup>
+            </h:panelGroup>
+        </h:panelGroup>
+
+        <!-- Navigation -->
+        <h:panelGroup layout="block" styleClass="flex-1 p-4 bg-black text-white">
+            <!-- Main Menu Section -->
+            <h:panelGroup layout="block" styleClass="mb-6">
+                <h:outputText value="Main Menu" styleClass="text-xs text-slate-500 uppercase tracking-wider font-semibold px-3 mb-3 block"/>
+                
+                <h:panelGroup layout="block" styleClass="space-y-1">
+                    <h:link outcome="/dashboard.xhtml"
+                            styleClass="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 group no-underline">
+                        <i class="pi pi-home text-lg group-hover:text-blue-400 transition-colors"></i>
+                        <span class="font-medium">Dashboard</span>
+                    </h:link>
+
+                    <h:link outcome="/pages/claims.xhtml"
+                            styleClass="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 group no-underline">
+                        <i class="pi pi-file text-lg group-hover:text-blue-400 transition-colors"></i>
+                        <span class="font-medium">Claims</span>
+                    </h:link>
+
+                    <h:link outcome="/pages/agents.xhtml"
+                            styleClass="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 group no-underline">
+                        <i class="pi pi-users text-lg group-hover:text-blue-400 transition-colors"></i>
+                        <span class="font-medium">Agents</span>
+                    </h:link>
+                </h:panelGroup>
+            </h:panelGroup>
+
+            <!-- Monitoring Section -->
+            <h:panelGroup layout="block" styleClass="mt-6">
+                <h:outputText value="Monitoring" styleClass="text-xs text-slate-500 uppercase tracking-wider font-semibold px-3 mb-3 block"/>
+
+                <h:panelGroup layout="block" styleClass="space-y-1">
+                    <h:link outcome="/pages/workflow.xhtml"
+                            styleClass="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 group no-underline">
+                        <i class="pi pi-sitemap text-lg group-hover:text-blue-400 transition-colors"></i>
+                        <span class="font-medium">Workflow</span>
+                    </h:link>
+
+                    <h:link outcome="/pages/violations.xhtml"
+                            styleClass="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 group no-underline">
+                        <i class="pi pi-exclamation-triangle text-lg group-hover:text-amber-400 transition-colors"></i>
+                        <span class="font-medium">Violations</span>
+                    </h:link>
+
+                    <h:link outcome="/pages/sla.xhtml"
+                            styleClass="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 group no-underline">
+                        <i class="pi pi-clock text-lg group-hover:text-blue-400 transition-colors"></i>
+                        <span class="font-medium">SLA Rules</span>
+                    </h:link>
+                </h:panelGroup>
+            </h:panelGroup>
+        </h:panelGroup>
+
+        <!-- Footer -->
+        <h:panelGroup layout="block" styleClass="p-4 border-t border-slate-700 bg-black text-white">
+            <h:panelGroup layout="block" styleClass="bg-slate-700/50 rounded-xl p-4">
+                <h:outputText value="Logged in as" styleClass="text-xs text-slate-400 mb-1 block"/>
+                <h:panelGroup layout="block" styleClass="text-sm font-semibold text-white flex items-center gap-2">
+                    <i class="pi pi-user-edit text-blue-400"></i>
+                    <h:outputText value="Administrator"/>
+                </h:panelGroup>
+            </h:panelGroup>
+        </h:panelGroup>
+    </h:panelGroup>
+
+</ui:composition>

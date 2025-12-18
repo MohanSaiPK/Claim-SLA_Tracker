@@ -1,0 +1,150 @@
+<ui:composition
+    template="/templates/layout.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:f="http://xmlns.jcp.org/jsf/core"
+    xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="content">
+
+        <!-- Page Header -->
+        <h:panelGroup layout="block" styleClass="page-header">
+            <h:panelGroup styleClass="text-2xl font-bold">
+                <h:outputText value="SLA Violations" styleClass="page-title flex items-center gap-2 ">
+                    <i class="pi pi-exclamation-triangle text-amber-500"></i>
+                </h:outputText>
+            </h:panelGroup>
+        </h:panelGroup>
+        <!-- Summary Cards -->
+        <h:panelGroup layout="block" styleClass="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 mt-10">
+            
+            <!-- Total Violations -->
+            <h:panelGroup layout="block" styleClass="bg-red-50 border border-red-200 rounded-xl p-4">
+                <h:panelGroup styleClass="flex items-center gap-3">
+                    <h:panelGroup layout="block" styleClass="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                        <i class="pi pi-exclamation-circle text-red-600"></i>
+                    </h:panelGroup>
+                    <h:panelGroup>
+                        <h:outputText value="#{slaBean.activeViolations.size()}" styleClass="text-2xl font-bold text-red-700 block"/>
+                        <h:outputText value="Total Active Violations" styleClass="text-sm text-red-600 block"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+            </h:panelGroup>
+
+            <!-- Avg Overdue Hours -->
+            <h:panelGroup layout="block" styleClass="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <h:panelGroup styleClass="flex items-center gap-3">
+                    <h:panelGroup layout="block" styleClass="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                        <i class="pi pi-clock text-amber-600"></i>
+                    </h:panelGroup>
+                    <h:panelGroup>
+                        <h:outputText value="#{slaBean.averageOverdueHours}" styleClass="text-2xl font-bold text-amber-700 block"/>
+                        <h:outputText value="Avg. Overdue Hours" styleClass="text-sm text-amber-600 block"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+            </h:panelGroup>
+
+            <!-- This Week -->
+            <h:panelGroup layout="block" styleClass="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <h:panelGroup styleClass="flex items-center gap-3">
+                    <h:panelGroup layout="block" styleClass="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="pi pi-chart-line text-blue-600"></i>
+                    </h:panelGroup>
+                    <h:panelGroup>
+                        <h:outputText value="#{slaBean.thisWeekViolations}" styleClass="text-2xl font-bold text-blue-700 block"/>
+                        <h:outputText value="This Week" styleClass="text-sm text-blue-600 block"/>
+                    </h:panelGroup>
+                </h:panelGroup>
+            </h:panelGroup>
+
+        </h:panelGroup>
+
+        <!-- Violations Table -->
+        <h:panelGroup layout="block" styleClass="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            
+            <h:form id="violationsForm">
+                <p:dataTable id="violationsTable" 
+                             value="#{slaBean.activeViolations}" 
+                             var="v" 
+                             paginator="true" 
+                             rows="10"
+                             emptyMessage="No SLA violations found. Great job keeping up with the deadlines!"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,20,50"
+                             currentPageReportTemplate="Showing {startRecord}-{endRecord} of {totalRecords}"
+                             styleClass="violations-table">
+
+                    <f:facet name="header">
+                        <h:panelGroup styleClass="flex items-center gap-2">
+                            <i class="pi pi-list"></i>
+                            <h:outputText value="Active SLA Violations"/>
+                        </h:panelGroup>
+                    </f:facet>
+
+                    <!-- <p:column headerText="Violation ID" style="width: 120px">
+                        <h:outputText value="#{v.violationId != null ? '##' += v.violationId : '—'}"/>
+
+                    </p:column> -->
+
+                    <p:column headerText="Claim ID" style="width: 120px">
+                        <h:outputText value="##{v.claimId}" styleClass="font-mono font-semibold text-slate-800"/>
+                    </p:column>
+
+                    <p:column headerText="Claim Type" style="width: 150px">
+                        <h:outputText value="#{v.claimType}" styleClass="badge badge-info"/>
+                    </p:column>
+
+                    <p:column headerText="Status" style="width: 130px">
+                        <h:panelGroup styleClass="badge badge-danger">
+                            <i class="pi pi-exclamation-triangle mr-1"></i>
+                            <h:outputText value="#{v.slaStatus}"/>
+                        </h:panelGroup>
+                    </p:column>
+
+                    <p:column headerText="Max Hours" style="width: 100px; text-align: center">
+                        <h:outputText value="#{v.maxHours} hrs" styleClass="text-slate-700 font-medium"/>
+                    </p:column>
+
+                    <p:column headerText="Time Elapsed" style="width: 130px">
+                        <h:panelGroup styleClass="flex items-center gap-2">
+                            <i class="pi pi-clock text-red-500"></i>
+                            <h:outputText value="#{v.hoursElapsed} hrs" styleClass="font-semibold text-red-600"/>
+                        </h:panelGroup>
+                    </p:column>
+
+                    <p:column headerText="Action" style="width: 120px; text-align: center">
+                        <h:link outcome="/pages/claimdetails.xhtml" 
+                                styleClass="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium text-sm"
+                                rendered="#{v.claimId gt 0}">
+                            <f:param name="id" value="#{v.claimId}"/>
+                            <i class="pi pi-eye"></i>
+                            <h:outputText value="View"/>
+                        </h:link>
+                        <h:outputText value="N/A" 
+                                      styleClass="text-slate-400 text-sm"
+                                      rendered="#{v.claimId eq null or v.claimId eq 0}"/>
+                    </p:column>
+
+                </p:dataTable>
+            </h:form>
+
+        </h:panelGroup>
+
+        <!-- Info Card -->
+        <p:panel styleClass="mt-6 !bg-amber-50 !border-amber-200 !rounded-xl">
+            <h:panelGroup styleClass="flex items-start gap-4">
+                <h:panelGroup layout="block" styleClass="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="pi pi-info-circle text-amber-600 text-lg"></i>
+                </h:panelGroup>
+                <h:panelGroup>
+                    <h:outputText value="About SLA Violations" styleClass="font-semibold text-amber-800 mb-1 block"/>
+                    <h:outputText value="SLA violations occur when claims exceed their maximum resolution time defined in the SLA rules. Review and resolve these violations promptly to maintain service quality." 
+                                  styleClass="text-sm text-amber-700 leading-relaxed block"/>
+                </h:panelGroup>
+            </h:panelGroup>
+        </p:panel>
+
+    </ui:define>
+
+</ui:composition>

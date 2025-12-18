@@ -1,0 +1,85 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:define name="content">
+
+        <!-- Header -->
+        <p:panel styleClass="mb-8 bg-transparent border-0">
+            <h2 class="text-2xl font-semibold text-slate-800 flex items-center gap-2">
+                <i class="pi pi-chart-bar text-blue-600"></i>
+                System Overview
+            </h2>
+            <p class="text-slate-500 text-sm mt-1">
+                Real-time statistics and performance metrics
+            </p>
+        </p:panel>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+            
+            <!-- Total Claims Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i class="pi pi-file text-blue-600 text-xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total</span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800 mb-1">#{dashboardBean.totalClaims}</h3>
+                <p class="text-sm text-slate-500">Total Claims</p>
+            </div>
+
+            <!-- Open Claims Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
+                        <i class="pi pi-folder-open text-amber-600 text-xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Active</span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800 mb-1">#{dashboardBean.openClaims}</h3>
+                <p class="text-sm text-slate-500">Open Claims</p>
+            </div>
+
+            <!-- SLA Violations Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-red-100 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+                        <i class="pi pi-exclamation-triangle text-red-600 text-xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-red-600 uppercase tracking-wider">Alert</span>
+                </div>
+                <h3 class="text-3xl font-bold text-red-600 mb-1">#{dashboardBean.totalViolations}</h3>
+                <p class="text-sm text-slate-500">SLA Violations</p>
+            </div>
+
+            <!-- Total Agents Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
+                        <i class="pi pi-users text-emerald-600 text-xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Team</span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-800 mb-1">#{dashboardBean.totalAgents}</h3>
+                <p class="text-sm text-slate-500">Total Agents</p>
+            </div>
+
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <ui:include src="/charts/claimStatus.xhtml"/>
+            <ui:include src="/charts/violationsByRule.xhtml"/>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6">
+            <ui:include src="/charts/slaTrend.xhtml"/>
+        </div>
+
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Claim SLA System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+</h:head>
+
+<h:body styleClass="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-xl shadow-md w-96">
+        <h2 class="text-2xl font-bold text-center mb-6">Claim SLA Portal</h2>
+
+        <div class="flex flex-col space-y-4">
+            <h:link outcome="pages/claims.xhtml"
+                    value="Manage Claims"
+                    styleClass="text-center bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700" />
+
+            <h:link outcome="pages/agents.xhtml"
+                    value="Agents"
+                    styleClass="text-center bg-green-600 text-white py-2 rounded-md hover:bg-green-700" />
+
+            <h:link outcome="pages/violations.xhtml"
+                    value="SLA Violations"
+                    styleClass="text-center bg-red-600 text-white py-2 rounded-md hover:bg-red-700" />
+        </div>
+    </div>
+
+</h:body>
+</html>

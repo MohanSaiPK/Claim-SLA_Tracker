@@ -1,0 +1,148 @@
+<ui:composition template="/templates/layout.xhtml" xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html" xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="text-2xl font-bold">
+                <h2 class="page-title">
+                    <i class="pi pi-file-check" aria-hidden="true"></i>
+                    SLA Rules Configuration
+                </h2>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <p:commandButton type="button" icon="pi pi-plus" onclick="PF('addSLADialog').show()"
+            styleClass="fab-button p-button-rounded p-button-lg"
+            style="position: fixed; bottom: 32px; right: 32px; z-index: 100; width: 56px; height: 56px; border-radius: 16px !important;"
+            title="Add new SLA rule" aria-label="Add new SLA rule" />
+
+        <!-- Add SLA Modal Dialog -->
+        <p:dialog header="Add New SLA Rule" widgetVar="addSLADialog" modal="true" showEffect="fade" hideEffect="fade"
+            resizable="false" width="420" closeOnEscape="true" aria-modal="true">
+
+            <h:form id="addSLAForm">
+                <div class="space-y-4">
+                    <div>
+                        <label for="claimType" class="block text-sm font-medium text-slate-700 mb-1">Claim Type <span
+                                class="text-red-500">*</span></label>
+                        <p:inputText id="claimType" value="#{slaBean.sla.claimType}"
+                            placeholder="e.g., Auto, Health, Property" styleClass="w-full" required="true"
+                            aria-required="true" />
+                    </div>
+
+                    <div>
+                        <label for="maxHours" class="block text-sm font-medium text-slate-700 mb-1">Maximum Resolution
+                            Hours <span class="text-red-500">*</span></label>
+                        <p:inputNumber id="maxHours" value="#{slaBean.sla.maxHours}" placeholder="24" minValue="1"
+                            required="true" styleClass="w-full" aria-required="true" />
+                        <p class="text-xs text-slate-500 mt-1">Time limit for claim resolution before SLA violation</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-slate-200">
+                    <p:commandButton value="Cancel" type="button" icon="pi pi-times" onclick="PF('addSLADialog').hide()"
+                        styleClass="p-button-secondary" />
+                    <p:commandButton value="Create Rule" icon="pi pi-check" action="#{slaBean.addSLARule}"
+                        oncomplete="if (!args.validationFailed) PF('addSLADialog').hide();"
+                        update=":slaTableForm:slaTable :growl" styleClass="p-button-success" process="@form" />
+                </div>
+            </h:form>
+
+        </p:dialog>
+
+        <!-- SLA Rules Table Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-10">
+            <h:form id="slaTableForm">
+                <p:dataTable id="slaTable" value="#{slaBean.slaList}" var="s" paginator="true" rows="10"
+                    paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+                    currentPageReportTemplate="Showing {startRecord}-{endRecord} of {totalRecords}"
+                    emptyMessage="No SLA rules defined yet" tableStyle="min-width: 100%" role="grid">
+
+                    <f:facet name="header">
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <i class="pi pi-list" aria-hidden="true"></i>
+                                SLA Rules Registry
+                            </span>
+                            <span class="text-sm font-normal opacity-75">#{slaBean.slaList.size()} rules
+                                configured</span>
+                        </div>
+                    </f:facet>
+
+                    <p:column headerText="Claim Type" style="min-width: 200px">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl flex items-center justify-center">
+                                <i class="pi pi-tag text-blue-600" aria-hidden="true"></i>
+                            </div>
+                            <span class="font-semibold text-slate-800">#{s.claimType}</span>
+                        </div>
+                    </p:column>
+
+                    <p:column headerText="Max Resolution Time" style="width: 200px">
+                        <div class="flex items-center gap-2">
+                            <span
+                                class="badge #{s.maxHours le 24 ? 'badge-success' : s.maxHours le 72 ? 'badge-warning' : 'badge-danger'}">
+                                <i class="pi pi-clock mr-1" aria-hidden="true"></i>
+                                #{s.maxHours} hours
+                            </span>
+                        </div>
+                    </p:column>
+
+                    <p:column headerText="Urgency Level" style="width: 150px">
+                        <h:panelGroup rendered="#{s.maxHours le 24}">
+                            <span class="badge badge-danger">
+                                <i class="pi pi-bolt mr-1" aria-hidden="true"></i>
+                                High Priority
+                            </span>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{s.maxHours gt 24 and s.maxHours le 72}">
+                            <span class="badge badge-warning">
+                                <i class="pi pi-exclamation-circle mr-1" aria-hidden="true"></i>
+                                Medium
+                            </span>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{s.maxHours gt 72}">
+                            <span class="badge badge-info">
+                                <i class="pi pi-info-circle mr-1" aria-hidden="true"></i>
+                                Standard
+                            </span>
+                        </h:panelGroup>
+                    </p:column>
+
+                    <p:column headerText="Status" style="width: 120px">
+                        <span class="badge badge-success">
+                            <i class="pi pi-check-circle mr-1" aria-hidden="true"></i>
+                            Active
+                        </span>
+                    </p:column>
+
+                </p:dataTable>
+            </h:form>
+        </div>
+
+        <!-- Info Card -->
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+            <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="pi pi-info-circle text-blue-600 text-lg" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-blue-800 mb-1">About SLA Rules</h4>
+                    <p class="text-sm text-blue-700 leading-relaxed">
+                        SLA (Service Level Agreement) rules define the maximum time allowed to resolve claims of each
+                        type.
+                        Claims exceeding their SLA limit will be flagged as violations and appear in the violations
+                        dashboard.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </ui:define>
+
+</ui:composition>
